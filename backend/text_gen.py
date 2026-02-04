@@ -21,8 +21,8 @@ model = genai.GenerativeModel('gemini-1.5-pro')
 
 def split_text_en(text):
     """Splits English text into sentences using regex for proper segmentation."""
-    # Matches sentences ending with . ! or ?
-    pattern = re.compile(r'([^.!?]+[.!?]?)')
+    # Matches sentences ending with . ! ? , ;
+    pattern = re.compile(r'([^.!?,;]+[.!?,;]?)') 
     return [m.group(0).strip() for m in pattern.finditer(text) if m.group(0).strip()]
 
 def fetch_and_upload():
@@ -57,7 +57,6 @@ def fetch_and_upload():
             "source": data['source'],
             "url": data['url']
         },
-        "answer": "A", # Logic: A is always Human, frontend will shuffle them
         "created_at": firestore.SERVER_TIMESTAMP
     }
 
@@ -68,8 +67,8 @@ def fetch_and_upload():
 def upload_mock_task():
     # MOCK DATA: Directly defining the content to test the pipeline
     data = {
-        "human_text": "The old clock on the mantelpiece ticked away the seconds of a life nearly spent. Outside, the fog pressed against the glass like a silent ghost.",
-        "ai_text": "The antique timepiece sat quietly while the minutes escaped into the past. Beyond the window, thick mist clung to the pane like a cold spirit.",
+        "human_text": "[HUMAN] The old clock on the mantelpiece ticked away the seconds of a life nearly spent. Outside, the fog pressed against the glass like a silent ghost.",
+        "ai_text": "[AI] The antique timepiece sat quietly while the minutes escaped into the past. Beyond the window, thick mist clung to the pane like a cold spirit.",
         "author": "Mock Author",
         "source": "Mock Book Title",
         "url": "http://example.com"
@@ -83,7 +82,6 @@ def upload_mock_task():
             "source": data['source'],
             "url": data['url']
         },
-        "answer": "A", # A is always human
         "created_at": datetime.now()
     }
 
