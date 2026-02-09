@@ -45,8 +45,9 @@ app.*.map.json
 /android/app/release
 
 # Firebase & Credentials
-service_account.json
-backend/service_account.json
+.firebase/
+*/gemini_api.txt
+*/service_account.json
 *.json.service
 */firebase_options.dart
 
